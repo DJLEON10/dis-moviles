@@ -17,36 +17,55 @@ class DrawerWidget extends StatelessWidget {
     return Drawer(
       child: Column(
         children: [
-          DrawerHeader(
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(16, 40, 16, 16),
             decoration: BoxDecoration(
               color: Theme.of(context).colorScheme.surfaceContainerHighest,
             ),
-            margin: EdgeInsets.zero,
-            padding: EdgeInsets.zero,
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CircleAvatar(
-                    radius: 32,
-                    backgroundImage: NetworkImage(
-                      "https://i.pravatar.cc/150?img=3",
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 32,
+                      backgroundImage: NetworkImage(
+                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKzpdWjpJjV6qNd02sZRNH9MxeUr7Mj87isw&s",
+                      ),
                     ),
+                    SizedBox(width: 16),
+                    CircleAvatar(
+                      radius: 32,
+                      backgroundImage: NetworkImage(
+                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5TmtqsEZG93_hTGxH7G-XkkH8slcpxy830Q&s",
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  "192141- Joseph Arevalo",
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                Text(
+                  "jjarevaloa@ufpso.edu.co",
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
-                  const SizedBox(height: 12),
-                  Text(
-                    "03578 - Cristian Andres Afanador",
-                    style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  "192144 - Daniel Leon",
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                Text(
+                  "djleonm@ufpso.edu.co",
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
-                  Text(
-                    "caafanadord@ufpso.edu.co",
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
           ...drawerRoutes.where((res) => res.inDrawer).map((res) {

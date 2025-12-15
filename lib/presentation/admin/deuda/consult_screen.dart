@@ -2,6 +2,7 @@ import 'package:cuenta/model/admin/producto_model.dart';
 import 'package:cuenta/services/admin/deuda/deuda_service.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class ConsultScreen extends StatefulWidget {
@@ -14,6 +15,13 @@ class ConsultScreen extends StatefulWidget {
 class _ConsultScreenState extends State<ConsultScreen> {
   bool loading = true;
   List<ProductoModel> deudas = [ProductoModel.fromJson({})];
+  
+  final NumberFormat _formatter = NumberFormat.currency(
+    locale: 'es_CO',
+    symbol: '\$',
+    decimalDigits: 0,
+    customPattern: '\u00A4#,##0',
+  );
 
   void getDeudas() async {
     final tempDeuda = await DeudaService.getDeudas();
@@ -39,20 +47,58 @@ class _ConsultScreenState extends State<ConsultScreen> {
       body: Skeletonizer(
         enabled: loading,
         enableSwitchAnimation: true,
-        child: ListTileCustom(deudas.length, deudas),
+        child: _buildListView(deudas.length, deudas),
       ),
     );
   }
 
-  ListView ListTileCustom(int itemCount, List<ProductoModel> deudas) {
+  ListView _buildListView(int itemCount, List<ProductoModel> deudas) {
     return ListView.builder(
+      padding: EdgeInsets.symmetric(vertical: 8, horizontal: 12),
       itemCount: itemCount,
       itemBuilder: (context, index) {
-        return ListTile(
-          onTap: () => sendToDetail(deudas[index].id.toString()),
-          leading: Text(deudas[index].price.toString()),
-          title: Text(deudas[index].title),
-          subtitle: Text(deudas[index].description),
+        final producto = deudas[index];
+        
+        return Card(
+          margin: EdgeInsets.symmetric(vertical: 6),
+          child: ListTile(
+            onTap: () => sendToDetail(producto.id.toString()),
+            leading: Container(
+              padding: EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.primaryContainer,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Icon(
+                Icons.attach_money,
+                color: Theme.of(context).colorScheme.onPrimaryContainer,
+              ),
+            ),
+            title: Text(
+              producto.title,
+              style: TextStyle(fontWeight: FontWeight.w600),
+            ),
+            subtitle: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: 4),
+                Text(
+                  producto.description,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                SizedBox(height: 4),
+                Text(
+                  _formatter.format(producto.price),
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                ),
+              ],
+            ),
+            trailing: Icon(Icons.arrow_forward_ios, size: 16),
+          ),
         );
       },
     );

@@ -16,12 +16,29 @@ class ProductoModel {
   });
 
   factory ProductoModel.fromJson(Map<String, dynamic> json) {
+    // Parsear imágenes de forma segura
+    List<String> imageList = [];
+
+    if (json['images'] != null) {
+      if (json['images'] is List) {
+        imageList = List<String>.from(json['images']);
+      }
+    }
+
+    // Si no hay imágenes, agregar un placeholder que funcione
+    if (imageList.isEmpty) {
+      imageList = ['https://via.placeholder.com/640x480'];
+    }
+
+    print('🔄 Parseando producto: ${json['title']}');
+    print('🖼️ Imágenes parseadas: $imageList');
+
     return ProductoModel(
       id: _parseId(json['id']),
       title: json['title'] ?? 'No title',
       price: json['price'] ?? 0,
       description: json['description'] ?? 'No description',
-      images: List<String>.from(json['images'] ?? []),
+      images: imageList,
       category: json['category']?['name']?.toString() ?? 'No category',
     );
   }
